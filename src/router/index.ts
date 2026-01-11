@@ -1,36 +1,39 @@
-import { createRouter, createWebHistory, } from 'vue-router';
-import type { RouteRecordRaw } from 'vue-router';
+// src/router/index.ts
+import {
+  createRouter,
+  createWebHistory,
+  type RouteRecordRaw,
+} from 'vue-router';
 import Login from '../views/Login.vue';
+import Register from '../views/Register.vue';
 import Todos from '../views/Todo.vue';
+import { isTokenExpired } from '../services/todoServices';
 
 const routes: RouteRecordRaw[] = [
-  {
-    path: '/',
-    redirect: '/todos'
-  },
-  {
-    path: '/login',
-    name: 'Login',
-    component: Login
-  },
+  { path: '/', redirect: '/todos' },
+  { path: '/login', name: 'Login', component: Login },
+  { path: '/register', name: 'Register', component: Register },
   {
     path: '/todos',
     name: 'Todos',
     component: Todos,
-    meta: { requiresAuth: true } // protected route
-  }
+    meta: { requiresAuth: true },
+  },
 ];
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
 });
 
-// Navigation guard for protected routes
 router.beforeEach((to, from, next) => {
-  const token = localStorage.getItem('token');
-  if (to.meta.requiresAuth && !token) {
-    next('/login');
+  if (to.meta.requiresAuth) {
+    const token = localStorage.getItem('token');
+    if (!token || isTokenExpired(token)) {
+      next('/login');
+    } else {
+      next();
+    }
   } else {
     next();
   }

@@ -1,12 +1,24 @@
 <template>
-  <div class="p-mb-4 p-d-flex p-ai-center p-jc-center">
+  <div
+    class="flex justify-content-between align-items-center mb-4"
+    style="
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      padding: 1rem; /* Optional: add inner padding to container */
+    "
+  >
+    <!-- Full-width input with right margin -->
     <InputText
       v-model="title"
       placeholder="Add a new todo..."
-      class="p-mr-2"
+      class="flex-grow-1 mr-2"
+      style="min-width: 0"
       @keyup.enter="submit"
     />
-    <Button label="Add" icon="pi pi-plus" @click="submit" />
+
+    <!-- Fixed-size button -->
+    <PrimeButton label="Add" icon="pi pi-plus" @click="submit" />
   </div>
 </template>
 
